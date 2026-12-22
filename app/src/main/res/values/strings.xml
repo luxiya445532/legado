@@ -1868,4 +1868,24 @@
     <string name="content_search_scope_up">From here up</string>
     <string name="content_search_anchor_unavailable">The reading position could not be located after text processing. Return to the reader and try again, or choose Whole book.</string>
     <string name="content_search_result_unavailable">This result could not be located reliably in the displayed text. Check text replacement and title settings, then search again.</string>
+    <string name="read_report">Reading report</string>
+    <string name="read_report_summary">Weekly, monthly and yearly reading summary</string>
+    <string name="read_report_tab_week">Week</string>
+    <string name="read_report_tab_month">Month</string>
+    <string name="read_report_tab_year">Year</string>
+    <string name="read_report_range_week">This Monday to today · %1$s ~ %2$s</string>
+    <string name="read_report_range_month">This month · %1$s ~ %2$s</string>
+    <string name="read_report_range_year">%1$d Full year · %2$s ~ %3$s</string>
+    <string name="read_report_total_time">Total time</string>
+    <string name="read_report_reading_days">Reading days</string>
+    <string name="read_report_daily_avg">Daily average</string>
+    <string name="read_report_book_total">Books read</string>
+    <string name="read_report_days_unit">%1$d days</string>
+    <string name="read_report_books_unit">%1$d books</string>
+    <string name="read_report_max_streak">Longest streak</string>
+    <string name="read_report_current_streak">Current streak</string>
+    <string name="read_report_top_ten">Yearly Top 10</string>
+    <string name="read_report_all_books">Books read</string>
+    <string name="read_report_section_count">%1$d books</string>
+    <string name="read_report_empty">No daily reading records for this period yet. Daily progress is tracked automatically when you read.</string>
 </resources>
