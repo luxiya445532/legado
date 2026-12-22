@@ -4,6 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <item
+        android:id="@+id/menu_read_report"
+        android:icon="@drawable/ic_read_report"
+        android:title="@string/read_report"
+        app:showAsAction="always"
+        tools:ignore="AlwaysShowAction" />
+
+    <item
         android:id="@+id/menu_sort"
         android:icon="@drawable/ic_baseline_sort_24"
         android:title="@string/sort"
