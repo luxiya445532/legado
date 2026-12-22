@@ -42,6 +42,7 @@ class BookInfoEditViewModel(application: Application) : BaseViewModel(applicatio
                 if (synchronizeMetadata && metadataChanged) {
                     appDb.bookmarkDao.renameBook(oldBook.name, oldBook.author, book.name, book.author)
                     appDb.readRecordDao.renameBook(oldBook.name, oldBook.author, book.name, book.author)
+                    appDb.readRecordDailyDao.updateDisplayMetadata(oldBook.name, oldBook.author, book.name, book.author)
                 }
             }
             BookHelp.updateCacheFolder(oldBook, book)
@@ -57,6 +58,7 @@ class BookInfoEditViewModel(application: Application) : BaseViewModel(applicatio
                 withContext(NonCancellable + globalExecutor.asCoroutineDispatcher()) {
                     if (synchronizeMetadata) {
                         appDb.readRecordDao.renameBook(oldBook.name, oldBook.author, book.name, book.author)
+                        appDb.readRecordDailyDao.updateDisplayMetadata(oldBook.name, oldBook.author, book.name, book.author)
                     }
                 }
             }
