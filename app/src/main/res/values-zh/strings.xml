@@ -1755,4 +1755,24 @@
     <string name="content_search_scope_up">向上</string>
     <string name="content_search_anchor_unavailable">正文处理后无法可靠定位当前阅读位置。请返回阅读页重试，或切换为全局搜索。</string>
     <string name="content_search_result_unavailable">无法在阅读正文中可靠定位此结果。请检查替换净化和标题设置后重新搜索。</string>
+    <string name="read_report">阅读报告</string>
+    <string name="read_report_summary">周、月、年阅读统计与书单排行</string>
+    <string name="read_report_tab_week">周报</string>
+    <string name="read_report_tab_month">月报</string>
+    <string name="read_report_tab_year">年报</string>
+    <string name="read_report_range_week">本周一至今 · %1$s ~ %2$s</string>
+    <string name="read_report_range_month">本月 · %1$s ~ %2$s</string>
+    <string name="read_report_range_year">%1$d年全年 · %2$s ~ %3$s</string>
+    <string name="read_report_total_time">总时长</string>
+    <string name="read_report_reading_days">阅读天数</string>
+    <string name="read_report_daily_avg">日均阅读</string>
+    <string name="read_report_book_total">读过书籍</string>
+    <string name="read_report_days_unit">%1$d 天</string>
+    <string name="read_report_books_unit">%1$d 本</string>
+    <string name="read_report_max_streak">最长连续阅读</string>
+    <string name="read_report_current_streak">当前连续阅读</string>
+    <string name="read_report_top_ten">年度 Top 10</string>
+    <string name="read_report_all_books">阅读书单</string>
+    <string name="read_report_section_count">共 %1$d 本</string>
+    <string name="read_report_empty">本周期暂无阅读记录，开始阅读或听书后将自动按天统计。</string>
 </resources>
