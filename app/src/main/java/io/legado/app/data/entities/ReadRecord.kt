@@ -73,7 +73,12 @@ fun ReadRecord.saveWithCover(book: Book?, elapsed: Long? = null) {
     refreshChapterTitle(snapshotBook)
     var saved = this
     appDb.runInTransaction {
-        if (elapsed != null && snapshotBook != null) appDb.readRecordDao.resolveUnknownAuthor(bookName, author)
+        if (elapsed != null && snapshotBook != null) {
+            appDb.readRecordDao.resolveUnknownAuthor(bookName, author)
+            if (author.isNotBlank() && !ReadRecordAuthors.isCombined(author)) {
+                appDb.readRecordDailyDao.assignUnknownAuthor(bookName, author)
+            }
+        }
         val current = appDb.readRecordDao.getRecord(deviceId, bookName, author)
         if (elapsed != null) {
             // A reader can revisit this identity before an earlier interval reaches the queue.
@@ -85,6 +90,18 @@ fun ReadRecord.saveWithCover(book: Book?, elapsed: Long? = null) {
         }
         saved = saved.copy(resolvedAuthor = current?.resolvedAuthor ?: saved.resolvedAuthor).withDisplayMetadata(current)
         appDb.readRecordDao.insert(saved)
+        if (elapsed != null && elapsed > 0L) {
+            val intervalEnd = lastRead.takeIf { it > 0L } ?: saved.lastRead
+            val slices = splitDurationByDay(intervalEnd, elapsed)
+            appDb.readRecordDailyDao.addReadTime(
+                deviceId = saved.deviceId,
+                bookName = saved.bookName,
+                author = saved.author,
+                displayBookName = saved.displayBookName,
+                displayAuthor = saved.displayAuthor,
+                slices = slices,
+            )
+        }
     }
     ReadRecordCoverCache.request(saved.copy(), snapshotBook?.getCoverSourceOrigin())
 }
