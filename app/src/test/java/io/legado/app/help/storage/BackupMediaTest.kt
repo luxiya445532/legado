@@ -42,6 +42,7 @@ class BackupMediaTest {
                 "bookMemo.json",
                 "readRecord.json",
                 "searchHistory.json",
+                "readRecordDaily.json",
             ),
             selectedBackupFileNames {
                 it == "backupBookshelf" || it == "backupHistory"
@@ -74,6 +75,7 @@ class BackupMediaTest {
                 "coverRule.json",
                 "readRecord.json",
                 "searchHistory.json",
+                "readRecordDaily.json",
                 "readConfig.json",
                 "shareReadConfig.json",
                 "themeConfig.json",
