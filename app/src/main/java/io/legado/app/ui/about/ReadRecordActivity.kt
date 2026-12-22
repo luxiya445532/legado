@@ -47,6 +47,7 @@ import io.legado.app.utils.getCompatDrawable
 import io.legado.app.utils.getInt
 import io.legado.app.utils.getPrefString
 import io.legado.app.utils.putInt
+import io.legado.app.utils.startActivity
 import io.legado.app.utils.startActivityForBook
 import io.legado.app.utils.showDialogFragment
 import androidx.core.os.bundleOf
@@ -117,6 +118,8 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
 
     override fun onCompatOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.id.menu_read_report -> startActivity<ReadReportActivity>()
+
             R.id.menu_sort_name -> {
                 sortMode = 0
                 item.isChecked = true
@@ -292,6 +295,7 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
                 lifecycleScope.launch {
                     withContext(IO) {
                         appDb.readRecordDao.clear()
+                        appDb.readRecordDailyDao.clear()
                         ReadRecordCoverCache.prune()
                     }
                     initData()
@@ -394,6 +398,7 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
                     lifecycleScope.launch {
                         withContext(IO) {
                             appDb.readRecordDao.deleteByBook(item.bookName, item.author)
+                            appDb.readRecordDailyDao.deleteByBook(item.bookName, item.author)
                             ReadRecordCoverCache.prune()
                         }
                         initData()
@@ -417,6 +422,11 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
                             lifecycleScope.launch {
                                 withContext(IO) {
                                     appDb.readRecordDao.removeLegacyAuthor(item.bookName, item.author, removedAuthor)
+                                    val authors = ReadRecordAuthors.decode(item.author)
+                                    if (authors.size > 1 && removedAuthor in authors) {
+                                        val remaining = (authors - removedAuthor).reduce(ReadRecordAuthors::merge)
+                                        appDb.readRecordDailyDao.updateDisplayMetadata(item.bookName, item.author, item.bookName, remaining)
+                                    }
                                     ReadRecordCoverCache.prune()
                                 }
                                 initData()

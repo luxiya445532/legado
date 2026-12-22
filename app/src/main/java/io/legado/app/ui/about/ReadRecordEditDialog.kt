@@ -81,7 +81,12 @@ class ReadRecordEditModel : ViewModel() {
         saving.value = true
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) { appDb.readRecordDao.renameBook(oldName, oldAuthor, name, author) }
+                withContext(Dispatchers.IO) {
+                    appDb.runInTransaction {
+                        appDb.readRecordDao.renameBook(oldName, oldAuthor, name, author)
+                        appDb.readRecordDailyDao.updateDisplayMetadata(oldName, oldAuthor, name, author)
+                    }
+                }
                 saved.value = true
             } catch (e: Exception) {
                 error.value = e.localizedMessage ?: e.toString()
