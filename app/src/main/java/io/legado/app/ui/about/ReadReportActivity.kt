@@ -416,7 +416,7 @@ class ReadReportPageFragment : BaseFragment(R.layout.fragment_read_report_page) 
             }
         }
 
-        private class EmptyViewHolder(
+        private inner class EmptyViewHolder(
             itemBinding: ItemReadReportEmptyBinding,
         ) : RecyclerView.ViewHolder(itemBinding.root)
     }
