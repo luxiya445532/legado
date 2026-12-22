@@ -26,6 +26,7 @@ import io.legado.app.data.entities.HttpTTS
 import io.legado.app.data.entities.HighlightRule
 import io.legado.app.data.entities.KeyboardAssist
 import io.legado.app.data.entities.ReadRecord
+import io.legado.app.data.entities.ReadRecordDaily
 import io.legado.app.data.entities.mergeRestoredReadRecord
 import io.legado.app.data.entities.ReplaceRule
 import io.legado.app.data.entities.RssSource
@@ -386,6 +387,28 @@ object Restore {
                     appDb.readRecordDao.insert(mergeRestoredReadRecord(
                         current, restoredRecord, restoredRecord.deviceId == androidId,
                     ))
+                }
+            }
+        }
+        fileToListT<ReadRecordDaily>(path, "readRecordDaily.json")?.let { dailyRecords ->
+            appDb.runInTransaction {
+                dailyRecords.forEach { daily ->
+                    if (daily.date.isBlank() || daily.readTime <= 0L) return@forEach
+                    val deviceId = daily.deviceId.ifBlank { androidId }
+                    val existing = appDb.readRecordDailyDao.getRecord(deviceId, daily.bookName, daily.author, daily.date)
+                    val mergedTime = maxOf(existing?.readTime ?: 0L, daily.readTime)
+                    val displayName = existing?.displayBookName?.takeIf { it.isNotBlank() }
+                        ?: daily.displayBookName.ifBlank { daily.bookName }
+                    val displayAuthor = existing?.displayAuthor?.takeIf { it.isNotBlank() }
+                        ?: daily.displayAuthor.ifBlank { daily.author }
+                    appDb.readRecordDailyDao.insert(
+                        daily.copy(
+                            deviceId = deviceId,
+                            readTime = mergedTime,
+                            displayBookName = displayName,
+                            displayAuthor = displayAuthor,
+                        )
+                    )
                 }
             }
         }

@@ -82,6 +82,7 @@ internal fun selectedBackupFileNames(isEnabled: (String) -> Boolean): List<Strin
         }
         if (isEnabled(BackupConfig.historyContentKey)) {
             addAll(listOf("readRecord.json", "searchHistory.json"))
+            add("readRecordDaily.json")
         }
         if (isEnabled(BackupConfig.settingContentKey)) {
             addAll(
@@ -297,6 +298,7 @@ object Backup {
             prepareReadRecordBackup(appDb.readRecordDao.all, appCtx.externalFiles, File(backupPath), includeReadRecordCovers),
             "readRecord.json", backupPath,
         )
+        writeListToJson(appDb.readRecordDailyDao.all, "readRecordDaily.json", backupPath)
         writeListToJson(appDb.searchKeywordDao.all, "searchHistory.json", backupPath)
         writeListToJson(appDb.ruleSubDao.all, "sourceSub.json", backupPath)
         writeListToJson(appDb.txtTocRuleDao.all, "txtTocRule.json", backupPath)
